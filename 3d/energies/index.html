@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PFO Énergies · Ferké Solar en 3D</title>
+<meta name="description" content="La centrale photovoltaïque Ferké Solar de PFO Énergies en 3D : 52 MWc, 73 143 panneaux sur 70 hectares, près de 90 GWh par an.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213F">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common/common.css"><style>:root{--banH:0px}.ban{display:none!important}</style>
+<link rel="modulepreload" href="common/lib/three.module.min.js">
+<link rel="modulepreload" href="common/lib/three.core.min.js">
+<style>
+:root{--acc:#8CC63F}
+.meter{position:absolute;left:14px;bottom:14px;z-index:4;background:rgba(20,33,63,.88);color:#fff;border-radius:14px;padding:12px 14px 12px;width:290px;backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(20,33,63,.25)}
+.meter .tag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#8CC63F;color:#14213F;border-radius:4px;padding:2px 6px}
+.meter .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}
+.meter .r span{font-size:11px;color:#c5cde0}
+.meter .r b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.meter .r b small{font-size:12px;font-weight:600;color:#c5cde0;margin-left:3px}
+.meter .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:#8CC63F;border-radius:2px}
+.meter .tl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.meter .tl button{width:30px;height:30px;border-radius:50%;background:#fff;color:#14213F;display:grid;place-items:center;flex:none}
+.meter .tl button svg{width:12px;height:12px}
+.meter input[type=range]{flex:1;accent-color:#8CC63F;min-width:0}
+.meter .h{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;width:44px;text-align:right}
+.meter .foot{font-size:10px;color:#aab3c8;margin-top:6px;line-height:1.35}
+.photo{border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#e9e5dc;margin:4px 0 12px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.parts{margin-top:6px}
+.part{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid #f0ede6}
+.part i{width:26px;height:26px;border-radius:8px;background:#eef6e3;color:#4f7a1d;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;flex:none}
+.part b{font-size:13.5px;font-weight:600;flex:1}
+.part span{font-size:12px;color:var(--muted)}
+@media (max-width:860px){
+  .meter{left:8px;right:8px;bottom:8px;width:auto;padding:10px 12px}
+  .meter .r b{font-size:19px}
+  .meter .foot{display:none}
+  .hint{bottom:auto;top:58px}
+}
+body.film .lbl{display:none!important}
+body.film .meter{top:40px;left:40px;bottom:auto;width:360px;padding:16px 18px}
+body.film .meter .r b{font-size:28px}
+body.film .meter .tl button{display:none}
+@media (min-width:861px){.hint{left:auto;right:16px;transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./common/lib/three.module.min.js","three/addons/":"./common/lib/addons/"}}</script>
+</head>
+<body>
+<div class="app">
+  <div class="ban"><i class="dot"></i><span class="txt"><b>À intégrer sur pfoafrica.com</b><span class="long"> · module 3D de la page PFO Énergies</span></span><button id="b-embed">Code d'intégration</button></div>
+  <header class="top">
+    <img class="logo" src="common/img/pfo-energie.svg" alt="PFO Énergies" width="126" height="34">
+    <div class="t"><b>Ferké Solar en 3D</b><small>Centrale photovoltaïque · Ferkessédougou</small></div>
+  </header>
+  <div class="main">
+    <div class="stage" id="stage">
+      <canvas id="c" aria-label="Centrale solaire Ferké Solar en 3D"></canvas>
+      <div class="fabs">
+        <button class="fab on" id="f-turn" aria-label="Rotation" title="Rotation"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3"/></svg>Rotation</button>
+        <button class="fab" id="f-home" aria-label="Vue d'ensemble" title="Vue d'ensemble"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7.5 8 2l6 5.5M4 6.5V14h8V6.5"/></svg>Vue d'ensemble</button>
+      </div>
+      <div class="meter" id="meter">
+        <span class="tag">Illustration</span>
+        <div class="r"><span>Puissance instantanée</span><b id="m-p">0,0<small>MW</small></b></div>
+        <div class="bar"><i id="m-bar"></i></div>
+        <div class="r"><span>Énergie produite depuis minuit</span><b id="m-e">0<small>MWh</small></b></div>
+        <div class="tl"><button id="m-play" aria-label="Pause"><svg viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1.5" width="2.8" height="9" rx=".6"/><rect x="7.2" y="1.5" width="2.8" height="9" rx=".6"/></svg></button><input id="m-t" type="range" min="0" max="1440" step="1" aria-label="Heure de la journée"><span class="h" id="m-h">06:00</span></div>
+        <div class="foot">Journée type simulée, calée sur la production annuelle publiée (près de 90 GWh) et la capacité installée (52 MWc).</div>
+      </div>
+      <div class="hint" id="hint">Faites tourner la centrale · touchez un élément</div>
+      <div class="load" id="load"><div><i></i>Chargement de la centrale…</div></div>
+      <div class="filmcap"><img src="common/img/logo-pfoafrica-white.svg" alt=""><b>Ferké Solar</b><span>52 MWc · 73 143 panneaux · près de 90 GWh par an</span></div>
+    </div>
+    <aside class="panel"><div class="pin" id="panel"></div></aside>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
